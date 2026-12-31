@@ -1,43 +1,38 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export default function Navbar() {
+  const pathname = usePathname();
+
+  const navClass = (path) =>
+    `rounded-full px-3 py-1 text-xs font-semibold transition sm:text-sm ${
+      pathname === path
+        ? "bg-pink-500 text-white shadow-sm"
+        : "text-gray-700 hover:bg-pink-50 hover:text-pink-600"
+    }`;
+
   return (
     <nav className="sticky top-0 z-40 w-full bg-white/90 px-3 py-3 shadow-sm backdrop-blur-md">
-      <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 sm:flex-row sm:gap-4">
-        {/* Logo */}
+      <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-2 sm:flex-row sm:justify-between">
         <Link
           href="/"
-          className="flex items-center gap-1.5 whitespace-nowrap text-base font-extrabold text-pink-600 sm:text-lg"
+          className="whitespace-nowrap text-base font-extrabold text-pink-600 sm:text-lg"
         >
-          <span>🎂</span>
-          <span>Bestie&apos;s Day</span>
+          🎂 Bestie&apos;s Day
         </Link>
 
-        {/* Nav Links */}
-        <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-semibold sm:gap-4 sm:text-sm">
-          <Link
-            href="/"
-            className="rounded-full px-2.5 py-1 text-gray-700 hover:bg-pink-50 hover:text-pink-600"
-          >
+        <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-3">
+          <Link href="/" className={navClass("/")}>
             Home
           </Link>
-          <Link
-            href="/memories"
-            className="rounded-full px-2.5 py-1 text-gray-700 hover:bg-pink-50 hover:text-pink-600"
-          >
+          <Link href="/memories" className={navClass("/memories")}>
             Memories
           </Link>
-          <Link
-            href="/shayari"
-            className="rounded-full px-2.5 py-1 text-gray-700 hover:bg-pink-50 hover:text-pink-600"
-          >
+          <Link href="/shayari" className={navClass("/shayari")}>
             Shayari
           </Link>
-          <Link
-            href="/drama"
-            className="rounded-full bg-pink-500 px-3.5 py-1 text-white shadow-sm hover:bg-pink-600"
-          >
+          <Link href="/drama" className={navClass("/drama")}>
             Drama
           </Link>
         </div>

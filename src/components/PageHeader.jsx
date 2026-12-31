@@ -25,15 +25,17 @@ export default function PageHeader({ tag, title, subtitle }) {
   }, []);
 
   return (
-    <div ref={containerRef} className="mb-6 w-full max-w-md px-2 text-center">
+    <div ref={containerRef} className="mb-6 w-full max-w-md px-4 text-center">
       <span className="bday-tag inline-block rounded-full bg-pink-200/80 px-4 py-1 text-xs font-semibold text-pink-700 sm:text-sm">
         {tag}
       </span>
-      <h1 className="bday-title mt-3 text-2xl font-extrabold leading-snug text-gray-800 sm:text-4xl">
+      <h1 className="bday-title mt-3 break-words text-2xl font-extrabold leading-tight text-gray-800 sm:text-4xl">
         {title}
       </h1>
       {subtitle && (
-        <p className="mt-2 text-sm text-gray-600 sm:text-base">{subtitle}</p>
+        <p className="mt-2 break-words text-sm leading-relaxed text-gray-600 sm:text-base">
+          {subtitle}
+        </p>
       )}
     </div>
   );
