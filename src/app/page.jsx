@@ -41,7 +41,7 @@ export default function HomePage() {
   return (
     <main
       ref={pageRef}
-      className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-pink-50 via-rose-50 to-pink-100 px-5 py-12"
+      className="flex min-h-screen w-full flex-col items-center justify-center overflow-x-hidden bg-gradient-to-b from-pink-50 via-rose-50 to-pink-100 px-4 py-10"
     >
       {/* Top Animated Girly Heading */}
       <PageHeader
